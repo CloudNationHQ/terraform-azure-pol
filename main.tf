@@ -1,13 +1,14 @@
 locals {
   # Used by the expiry check below, in both the condition and the message.
+  # Exemptions without expires_on never expire, so they are skipped.
   expired_policy_exemptions = [
     for k, v in var.policy_exemptions : k
-    if timecmp(v.expires_on, plantimestamp()) <= 0
+    if v.expires_on != null ? timecmp(v.expires_on, plantimestamp()) <= 0 : false
   ]
 
   expiring_policy_exemptions = [
     for k, v in var.policy_exemptions : k
-    if timecmp(v.expires_on, plantimestamp()) > 0 && timecmp(v.expires_on, timeadd(plantimestamp(), "720h")) <= 0
+    if v.expires_on != null ? (timecmp(v.expires_on, plantimestamp()) > 0 && timecmp(v.expires_on, timeadd(plantimestamp(), "720h")) <= 0) : false
   ]
 }
 
