@@ -6,7 +6,7 @@ variable "policy_exemptions" {
     scope                           = string
     policy_assignment_id            = string
     exemption_category              = string
-    expires_on                      = string
+    expires_on                      = optional(string)
     display_name                    = optional(string)
     description                     = optional(string)
     policy_definition_reference_ids = optional(list(string))
@@ -67,9 +67,9 @@ variable "policy_exemptions" {
   validation {
     condition = alltrue([
       for k, v in var.policy_exemptions :
-      can(timecmp(v.expires_on, "2000-01-01T00:00:00Z"))
+      v.expires_on == null || can(timecmp(v.expires_on, "2000-01-01T00:00:00Z"))
     ])
-    error_message = "Each expires_on must be an RFC 3339 timestamp, for example 2027-03-31T23:59:59Z."
+    error_message = "Each expires_on, when set, must be an RFC 3339 timestamp, for example 2027-03-31T23:59:59Z."
   }
 
   validation {

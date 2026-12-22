@@ -203,6 +203,30 @@ run "warn_expiring_soon" {
   expect_failures = [check.policy_exemptions_expiry]
 }
 
+run "no_expiry_no_warning" {
+  command = plan
+  variables {
+    policy_exemptions = { noexp = {
+      scope_type           = "subscription"
+      scope                = "/subscriptions/00000000-0000-0000-0000-000000000000"
+      policy_assignment_id = "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/policyAssignments/a2"
+      exemption_category   = "Waiver"
+    } }
+  }
+  assert {
+    condition     = azurerm_subscription_policy_exemption.this["noexp"].expires_on == null
+    error_message = "expires_on must stay unset when omitted"
+  }
+}
+
+run "reject_bad_expires_on_when_set" {
+  command = plan
+  variables {
+    policy_exemptions = { x = { scope_type = "subscription", scope = "/subscriptions/s", policy_assignment_id = "a", exemption_category = "Waiver", expires_on = "soon" } }
+  }
+  expect_failures = [var.policy_exemptions]
+}
+
 run "no_warning_far_future" {
   command = plan
   variables {

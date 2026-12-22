@@ -10,9 +10,9 @@ Uses the matching azurerm exemption resource for the scope type set on each exem
 
 Supports exempting a whole assignment, or only specific initiative members through `policy_definition_reference_ids`.
 
-Includes support for categories, required expiry dates, display names, descriptions and metadata as a map.
+Includes support for categories, optional expiry dates, display names, descriptions and metadata as a map.
 
-Warns, without failing the plan, about exemptions that have expired or expire within 30 days.
+Warns, without failing the plan, about exemptions that have expired or expire within 30 days. Exemptions without an expiry date are not checked.
 
 Utilization of terratest for robust validation.
 
@@ -61,7 +61,7 @@ map(object({
     scope                           = string
     policy_assignment_id            = string
     exemption_category              = string
-    expires_on                      = string
+    expires_on                      = optional(string)
     display_name                    = optional(string)
     description                     = optional(string)
     policy_definition_reference_ids = optional(list(string))
