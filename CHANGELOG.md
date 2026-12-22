@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/CloudNationHQ/terraform-azure-pol/compare/v1.0.0...v1.1.0) (2026-12-22)
+
+
+### Features
+
+* make expires_on optional for policy exemptions ([5c2957c](https://github.com/CloudNationHQ/terraform-azure-pol/commit/5c2957c80297d32e4582eb6164a257853a86a097))
+* make expires_on optional for policy exemptions ([6ddb8d1](https://github.com/CloudNationHQ/terraform-azure-pol/commit/6ddb8d1a38732999de67180dc8067e25deba34a1))
+
 ## 1.0.0 (2026-11-27)
 
 
